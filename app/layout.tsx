@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "./components/header";
+import Footer from "./components/footer";
+import AppContainer from "./components/appContainer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,15 +22,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <AppContainer>
+      
+
+          {/* Main content */}
+          <main className="w-[100vw]">
+            {children}
+          </main>
+          </AppContainer>
+        
+       
       </body>
     </html>
   );
